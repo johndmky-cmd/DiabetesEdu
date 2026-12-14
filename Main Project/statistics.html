@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Statistics - DiabetesEdu</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+        .stat-card {
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border: 1px solid #eee;
+        }
+        .fact-box {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .fact-item {
+            text-align: center;
+            flex: 1;
+            min-width: 200px;
+            padding: 20px;
+            background: var(--light-blue);
+            border-radius: 10px;
+            border-bottom: 4px solid var(--primary-blue);
+        }
+        .fact-item h3 { font-size: 2rem; color: var(--primary-blue); margin-bottom: 5px; }
+        .fact-item p { font-weight: bold; color: var(--text-dark); }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <div class="logo">
+    <a href="index.html" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 8px;">
+        <i class="fas fa-heartbeat"></i> DiabetesEdu
+    </a>
+</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="what-is.html">What is Diabetes</a></li>
+                <li><a href="symptoms.html">Symptoms</a></li>
+                <li><a href="causes.html">Causes</a></li>
+                <li><a href="prevention.html">Prevention</a></li>
+                <li><a href="statistics.html" class="active-link">Statistics</a></li>
+                <li><a href="living.html">Living</a></li>
+                <li><a href="developers.html">About Us</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <h2>Global Diabetes Impact</h2>
+        <p style="margin-bottom: 30px;">Diabetes is one of the fastest-growing global health emergencies of the 21st century. Explore the data below to understand the scale of the challenge.</p>
+
+        <div class="fact-box">
+            <div class="fact-item">
+                <h3>589M</h3>
+                <p>Adults with Diabetes</p>
+            </div>
+            <div class="fact-item">
+                <h3>1 in 10</h3>
+                <p>Adults Affected</p>
+            </div>
+            <div class="fact-item">
+                <h3>6.7M</h3>
+                <p>Deaths in 2021</p>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Cases by Region (Millions)</h3>
+                <div class="chart-container">
+                    <canvas id="diabetesChart"></canvas>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <h3>Diabetes Distribution by Type</h3>
+                <div class="chart-container" style="max-width: 350px; margin: 0 auto;">
+                    <canvas id="typeChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <section style="margin-top: 40px;">
+            <h3>Regional Data Summary</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Region</th>
+                        <th>Estimated Cases</th>
+                        <th>Growth Trend</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Asia</td>
+                        <td>250 Million</td>
+                        <td style="color: red;"><i class="fas fa-arrow-up"></i> High</td>
+                    </tr>
+                    <tr>
+                        <td>Africa</td>
+                        <td>24 Million</td>
+                        <td style="color: red;"><i class="fas fa-arrow-up"></i> Rapidly Increasing</td>
+                    </tr>
+                    <tr>
+                        <td>Europe</td>
+                        <td>60 Million</td>
+                        <td style="color: orange;"><i class="fas fa-arrow-right"></i> Moderate</td>
+                    </tr>
+                    <tr>
+                        <td>Americas</td>
+                        <td>82 Million</td>
+                        <td style="color: orange;"><i class="fas fa-arrow-right"></i> Stable/High</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <script>
+        // Bar Chart:
+        const ctxBar = document.getElementById('diabetesChart').getContext('2d');
+        new Chart(ctxBar, {
+            type: 'bar',
+            data: {
+                labels: ['Asia', 'Africa', 'Europe', 'N. America', 'S. America', 'Oceania'],
+                datasets: [{
+                    label: 'Cases (Millions)',
+                    data: [250, 24, 60, 50, 32, 10],
+                    backgroundColor: ['#2B6CB0', '#38A169', '#2B6CB0', '#38A169', '#2B6CB0', '#38A169'],
+                    borderRadius: 5
+                }]
+            },
+            options: { responsive: true }
+        });
+
+        //Pie Chart:
+        const ctxPie = document.getElementById('typeChart').getContext('2d');
+        new Chart(ctxPie, {
+            type: 'pie',
+            data: {
+                labels: ['Type 2', 'Type 1', 'Other'],
+                datasets: [{
+                    data: [90, 7, 3],
+                    backgroundColor: ['#2B6CB0', '#38A169', '#CBD5E0'],
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                plugins: {
+                    legend: { position: 'top' }
+                }
+            }
+        });
+    </script>
+
+    <footer>
+        <p> Contact us :- +251907337387<br/>
+                  &copy; 2026 Diabetes Education</p>
+    </footer>
+</body>
+</html>

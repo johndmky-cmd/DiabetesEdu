@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prevention - DiabetesEdu</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        
+        .calculator-section {
+            background: var(--light-green);
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 40px;
+            border: 1px solid var(--primary-green);
+        }
+        .calc-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            align-items: flex-end;
+            margin-top: 20px;
+        }
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .input-group input {
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+        }
+        .calc-btn {
+            background-color: var(--primary-green);
+            color: white;
+            padding: 10px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 16px;
+            transition: background 0.3s;
+        }
+        .calc-btn:hover {
+            background-color: #ff9100;
+        }
+        #bmi-result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            display: none; /* Hidden until calculated */
+            font-weight: bold;
+        }
+        .bmi-badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 4px;
+            color: white;
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+           <div class="logo">
+    <a href="index.html" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 8px;">
+        <i class="fas fa-heartbeat"></i> DiabetesEdu
+    </a>
+</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="what-is.html">What is Diabetes</a></li>
+                <li><a href="symptoms.html">Symptoms</a></li>
+                <li><a href="causes.html">Causes</a></li>
+                <li><a href="prevention.html" class="active-link">Prevention</a></li>
+                <li><a href="statistics.html">Statistics</a></li>
+                <li><a href="living.html">Living</a></li>
+                <li><a href="developers.html">About Us</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <h2>Prevention and a Healthy Lifestyle</h2>
+        <p>While Type 1 diabetes cannot be prevented, 
+            you can significantly reduce your risk of developing Type 2 diabetes through 
+            healthy lifestyle choices.</p>
+        
+        <div class="card-grid">
+            <div class="card green-theme"><i class="fas fa-apple-alt"></i><h3>Balanced Diet</h3><p>Focus on whole grains, vegetables, and lean proteins.</p></div>
+            <div class="card green-theme"><i class="fas fa-running"></i><h3>Regular Exercise</h3><p>Aim for at least 150 minutes of moderate activity per week.</p></div>
+            <div class="card green-theme"><i class="fas fa-weight"></i><h3>Healthy Weight</h3><p>Losing 5-7% of body weight can delay or prevent diabetes.</p></div>
+            <div class="card green-theme"><i class="fas fa-candy-cane"></i><h3>Avoid Excess Sugar</h3><p>Cut down on sugary sodas and processed goods.</p></div>
+            <div class="card green-theme"><i class="fas fa-stethoscope"></i><h3>Regular Checkups</h3><p>Get your blood sugar tested annually.</p></div>
+            <div class="card green-theme"><i class="fas fa-spa"></i><h3>Stress Management</h3><p>High stress hormones can disrupt insulin function.</p></div>
+        </div>
+
+        <section class="calculator-section">
+            <h3><i class="fas fa-calculator"></i> Check Your BMI</h3>
+            <p>Body Mass Index (BMI) is a simple tool that uses
+                 your height and weight to know if your weight is healthy.</p>
+            
+            <div class="calc-container">
+                <div class="input-group">
+                    <label for="weight">Weight (kg)</label>
+                    <input type="number" id="weight" placeholder="e.g. 76">
+                </div>
+                <div class="input-group">
+                    <label for="height">Height (cm)</label>
+                    <input type="number" id="height" placeholder="e.g. 182">
+                </div>
+                <button class="calc-btn" onclick="calculateBMI()">Calculate BMI</button>
+            </div>
+
+            <div id="bmi-result"></div>
+        </section>
+    </main>
+
+    <script>
+        function calculateBMI() {
+            const weight = document.getElementById('weight').value;
+            const heightCm = document.getElementById('height').value;
+            const resultDiv = document.getElementById('bmi-result');
+
+            if (weight > 0 && heightCm > 0) {
+                const heightM = heightCm / 100;
+                const bmi = (weight / (heightM * heightM)).toFixed(1);
+                
+                let category = "";
+                let color = "";
+
+                if (bmi < 18.5) {
+                    category = "Underweight";
+                    color = "#3182ce";
+                } else if (bmi >= 18.5 && bmi <= 24.9) {
+                    category = "Normal Weight";
+                    color = "#38a169";
+                } else if (bmi >= 25 && bmi <= 29.9) {
+                    category = "Overweight";
+                    color = "#dd6b20";
+                } else {
+                    category = "Obese";
+                    color = "#e53e3e";
+                }
+
+                resultDiv.style.display = "block";
+                resultDiv.style.backgroundColor = "white";
+                resultDiv.style.border = `2px solid ${color}`;
+                resultDiv.innerHTML = `Your BMI is: <strong>${bmi}</strong> <span class="bmi-badge" style="background-color:${color}">${category}</span>`;
+            } else {
+                alert("Please enter valid numbers for weight and height.");
+            }
+        }
+    </script>
+
+      <footer>
+        <p> Contact us :- +251907337387 <br/>
+                  &copy; 2026 Diabetes Education</p>
+    </footer>
+</body>
+</html>
